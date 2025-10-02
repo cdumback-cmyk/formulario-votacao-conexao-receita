@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Votação - Conexão Receita</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input[type="text"] { width: 300px; padding: 8px; }
+        ul { list-style-type: none; padding: 0; margin-top: 10px; }
+        li { padding: 6px; cursor: pointer; background-color: #f0f0f0; margin-bottom: 4px; }
+        li:hover { background-color: #d0e0ff; }
+        #confirmation { margin-top: 20px; color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Formulário de Votação - Conexão Receita</h2>
+    <p>Digite parte do nome para buscar:</p>
+    <input type="text" id="searchBox" onkeyup="filterNames()" placeholder="Buscar nome...">
+    <ul id="nameList"></ul>
+    <div id="confirmation"></div>
+
+    <script>
+        const names = ["Carlos Eduardo", "Ana Paula", "João Silva", "Mariana Costa", "Fernanda Lima", "Rafael Souza"];
+        
+        function filterNames() {
+            const input = document.getElementById("searchBox").value.toLowerCase();
+            const list = document.getElementById("nameList");
+            list.innerHTML = "";
+            names.forEach(name => {
+                if (name.toLowerCase().includes(input)) {
+                    const li = document.createElement("li");
+                    li.textContent = name;
+                    li.onclick = () => submitVote(name);
+                    list.appendChild(li);
+                }
+            });
+        }
+
+        function submitVote(name) {
+            const timestamp = new Date().toISOString();
+            const voteData = { nome: name, dataHora: timestamp };
+
+            // Simulação de envio para backend/API fictícia
+            console.log("Enviando voto:", voteData);
+
+            // Aqui você substituiria por uma chamada real à API do Power Automate ou outro serviço
+            // Exemplo fictício:
+            // fetch("https://sua-api.com/registrar-voto", {
+            //     method: "POST",
+            //     headers: { "Content-Type": "application/json" },
+            //     body: JSON.stringify(voteData)
+            // });
+
+            document.getElementById("confirmation").textContent = `Voto registrado para ${name} em ${new Date().toLocaleString()}`;
+            document.getElementById("searchBox").value = "";
+            document.getElementById("nameList").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
